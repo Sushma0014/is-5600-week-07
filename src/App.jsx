@@ -1,23 +1,27 @@
-import React from 'react'
-import { Route, Routes} from 'react-router-dom';
-
-import Header from './components/Header';
-import CardList from './components/CardList';
-import SingleView from './components/SingleView';
-import productData from './data/full-products';
-
+import React from "react";
+import { Routes, Route, Link } from "react-router-dom";
+import Products from "./components/Products";
+import Cart from "./components/Cart";
+import Orders from "./components/Orders";
 
 function App() {
-  
   return (
-    <div className="App">
-      <Header />
-      
-        <Routes>
-          <Route path="/" element={<CardList data={productData} />} />
-          <Route path="/product/:id" element={<SingleView data={productData} />} />
-        </Routes>
-      
+    <div className="pa4">
+      <nav className="pa3 bb b--light-gray flex justify-between">
+        <h2 className="f3">Site</h2>
+
+        <div className="flex gap3">
+          <Link to="/">Products</Link>
+          <Link to="/orders">Orders</Link>
+          <Link to="/cart">Cart</Link>
+        </div>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Products />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/orders" element={<Orders />} />
+      </Routes>
     </div>
   );
 }
